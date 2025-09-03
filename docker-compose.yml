@@ -1,0 +1,13 @@
+# Docker Compose configuration for OmniGenAI Toolkit
+
+services:
+  omnigenai-chatbot:
+    build: .
+    container_name: omnigenai-toolkit
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - PYTHONPATH=/app

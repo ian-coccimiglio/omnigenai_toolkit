@@ -11,10 +11,14 @@
 - ✅ Fallback logic with keyword detection
 - ✅ 100% Python Standard Library — no downloads or external dependencies
 - ✅ Unit tested and modular structure
+- ✅ Docker support for isolated execution
+- ✅ No API keys or external services required
 
 ---
 
 ## 📦 Installation
+
+### Option 1: Local Installation
 
 Clone and install the package locally:
 
@@ -26,14 +30,54 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install .
 ```
 
+### Option 2: Docker Installation (Recommended)
+
+Run the chatbot in a completely isolated Docker container:
+
+```bash
+git clone https://github.com/gopalakrishnanarjun/omnigenai_toolkit.git
+cd omnigenai-toolkit
+
+# Build and run with Docker
+docker build -t omnigenai-toolkit .
+docker run -it omnigenai-toolkit
+
+# Or use Docker Compose
+docker-compose up --build
+```
+
 ---
 
 ## 🚀 Usage
+
+### Local Usage
 
 To run the example chatbot:
 
 ```bash
 python examples/run_chat.py
+```
+
+### Docker Usage
+
+The Docker container automatically runs the chatbot when started:
+
+```bash
+# Interactive mode
+docker run -it omnigenai-toolkit
+
+# Or with Docker Compose
+docker-compose up
+```
+
+### Running Tests
+
+```bash
+# Local testing
+python -m pytest tests/
+
+# Docker testing
+docker run omnigenai-toolkit python -m pytest tests/
 ```
 
 ### 💬 Example Session
@@ -65,7 +109,10 @@ omnigenai-toolkit/
 │   └── chatbot.py
 ├── tests/                  # Unit tests
 │   └── test_chatbot.py
+├── .dockerignore           # Docker ignore file
 ├── .gitignore
+├── docker-compose.yml      # Docker Compose configuration
+├── Dockerfile              # Docker configuration
 ├── LICENSE
 ├── README.md
 └── setup.py
@@ -78,6 +125,15 @@ omnigenai-toolkit/
 - Uses `re` to match user input against predefined patterns.
 - Returns randomized responses for variety.
 - If no match is found, falls back to simple keyword checks like `"time"` or `"weather"`.
+
+## 🐳 Docker Benefits
+
+The containerized version provides:
+- **Complete isolation**: No dependency conflicts with your local environment
+- **Consistent execution**: Same behavior across different operating systems
+- **Security**: Runs with non-root user permissions
+- **Easy deployment**: Single command to build and run
+- **No external dependencies**: Completely self-contained with no API requirements
 
 ---
 
